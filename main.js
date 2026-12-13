@@ -1,0 +1,55 @@
+// 26. 12 13
+// 버튼 누르면 숫자가 1씩 올라가는 카운터 (+, -, 리셋)
+
+let cnt = 0
+let cntText = document.querySelector('.cnt');
+// let loadText = `<p>${cnt}</p>`;
+
+function render() {
+    cntText.textContent = cnt;
+}
+
+render()
+
+document.querySelector('.plus').addEventListener('click', function () {
+    cnt++;
+    render();
+})
+
+document.querySelector('.minus').addEventListener('click', function () {
+    if (cnt > 0) {
+        cnt--;
+    }
+    render();
+})
+
+document.querySelector('.reset').addEventListener('click', function () {
+    cnt = 0;
+    render();
+})
+
+
+// 버튼 누르면 배경색이 바뀌는 페이지 (랜덤 색)
+let randomColor = document.querySelector('.randomColor');
+
+
+function createColor() {
+    return Math.floor(Math.random() * 256);
+    // Math.floor(Math.random() * (max - min + 1)) + min 이렇게 쓰는게 안전하다함
+}
+
+document.querySelector('.changeColor').addEventListener('click', function () {
+    let r = createColor();
+    let g = createColor();
+    let b = createColor();
+
+    if (r + g + b < 300) {
+        randomColor.style.color = `rgb(255, 255, 255)`
+    } else randomColor.style.color = `rgb(0, 0, 0)`
+
+    document.querySelector('body').style.backgroundColor = `rgb(${r}, ${g}, ${b})`
+    randomColor.textContent = `${r}, ${g}, ${b}`;
+})
+
+
+//
