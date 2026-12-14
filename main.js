@@ -67,3 +67,32 @@ inputTextRender(``);
 document.querySelector('.inputText').addEventListener('input', function (e) {
     inputTextRender(e.target.value);
 })
+
+
+// 할 일 추가 기능
+
+
+function inputRender(value) {
+    document.querySelector('.homeworkInput').value = value;
+}
+
+function addTodo() {
+    let inputQuery = document.querySelector('.homeworkInput');
+    let listElement;
+
+    if (inputQuery.value.trim() != '') {
+        listElement = document.createElement('li');
+        listElement.textContent = inputQuery.value;
+        document.querySelector('.homework ul').append(listElement);
+    }
+    inputRender('');
+}
+
+document.querySelector('.homeworkInput').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') {
+        addTodo();
+    }
+})
+document.querySelector('.homeworkBtn').addEventListener('click', function () {
+    addTodo();
+})
