@@ -79,11 +79,18 @@ function inputRender(value) {
 function addTodo() {
     let inputQuery = document.querySelector('.homeworkInput');
     let listElement;
-
+    // ul에다가 체크박스 넣기
     if (inputQuery.value.trim() != '') {
         listElement = document.createElement('li');
-        listElement.textContent = inputQuery.value;
+        listElement.innerHTML = `<input type="checkbox" class="todo-check""><span class="todo-text"></span><button class="todo-delete">삭제 버튼</button>`;
+
+
         document.querySelector('.homework ul').append(listElement);
+        listElement.querySelector('span').textContent = inputQuery.value;
+        // Uncaught TypeError: Cannot set properties of null (setting 'textContent') 해당 이유는 만들어지지 않았는데 텍스트를 넣으려고 해서 오류 발생 아래에서 씀
+        // 근데 버그 하나 하나 만들면 이전게 삭제가 댐
+
+
     }
     inputRender('');
 }
@@ -95,4 +102,24 @@ document.querySelector('.homeworkInput').addEventListener('keydown', function (e
 })
 document.querySelector('.homeworkBtn').addEventListener('click', function () {
     addTodo();
+})
+
+document.querySelector('.homework ul').addEventListener('click', function (e) {
+    // 내가 누른 요소에서 부터 부모 요소인 li를 찾아 나선다는거
+    // 부모만 보는 게 아니라 자기 자신부터 시작해서 위로 올라가
+    let contentLi = e.target.closest('li');
+    console.log(e.target.classList.contains('todo-delete'));
+
+    if (e.target.type === 'checkbox') {
+        contentLi.classList.toggle('done');
+        console.log(e.target.closest('li'));
+    } else if
+        (e.target.classList.contains('todo-delete') === true) {
+        contentLi.remove();
+        console.log(e.target.closest('li'));
+    }
+
+
+
+
 })
