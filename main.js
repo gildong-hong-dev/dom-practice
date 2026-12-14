@@ -3,7 +3,6 @@
 
 let cnt = 0
 let cntText = document.querySelector('.cnt');
-// let loadText = `<p>${cnt}</p>`;
 
 function render() {
     cntText.textContent = cnt;
@@ -52,4 +51,19 @@ document.querySelector('.changeColor').addEventListener('click', function () {
 })
 
 
-//
+//입력창에 글을 쓰면 아래에 실시간으로 똑같이 표시
+let outputText = document.querySelector('.outputText');
+let inputText = document.querySelector('.inputText');
+
+function inputTextRender(value) {
+    if (value.length > 0) {
+        outputText.textContent = `${value} 텍스트 길이 : ${value.length}`
+    } else
+        outputText.textContent = `여기에 표시됩니다.`;
+}
+
+inputTextRender(``);
+
+document.querySelector('.inputText').addEventListener('input', function (e) {
+    inputTextRender(e.target.value);
+})
