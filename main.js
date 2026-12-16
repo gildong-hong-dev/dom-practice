@@ -119,7 +119,39 @@ document.querySelector('.homework ul').addEventListener('click', function (e) {
         console.log(e.target.closest('li'));
     }
 
-
-
-
 })
+
+//  DOM 6번 탭 메뉴 구현
+// 자 버튼 3개에다가 이벤트 달아두고 innerHTML을 붙인다 
+const locate = document.querySelector('.info');
+const buttons = document.querySelectorAll('.tab');
+
+const contents = {
+    productInfo: `<span>상품명 : 기계식 키보드</span><span>가격 : 120,000원</span>`,
+    productReview: `<span>★★★★★ 타건감이 좋습니다.</span>`,
+    postInfo: `<span>배송비 : 3000원</span><span>배송기간 : 2~3일</span>`
+};
+
+locate.innerHTML = contents['productInfo'];
+buttons[0].classList.add('active');
+
+function renderTab(content) {
+    locate.innerHTML = contents[content];
+}
+
+
+buttons.forEach(function (button) {
+    button.addEventListener('click', function (event) {
+        // 1. 모든 버튼 active 제거
+        buttons.forEach(function (tab) {
+            tab.classList.remove('active');
+        })
+        // 2. 클릭한 버튼에 active 추가
+        event.currentTarget.classList.add('active');
+        // 3. 컨텐츠 출력
+        renderTab(event.currentTarget.dataset.tab);
+    });
+});
+
+
+

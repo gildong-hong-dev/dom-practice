@@ -2,3 +2,7 @@
     text-decoration: line-through;
 }
 
+.tab.active {
+    background-color: black;
+    color: white;
+}
