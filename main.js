@@ -154,4 +154,39 @@ buttons.forEach(function (button) {
 });
 
 
+// DOM 7번과제
 
+
+function updateCounter() {
+    let textarea = document.querySelector('#countingTest');
+    let textlength = textarea.value.length;
+    let registBnt = document.querySelector('#regist')
+
+    document.querySelector('.counting').textContent = `(${textlength} / 100)`;
+
+    if (textlength > 100) {
+        document.querySelector('#countingTest').style.color = 'red';
+        document.querySelector('.warning').textContent = '글자 수를 초과했습니다.'
+        registBnt.disabled = true;
+
+    } else {
+        document.querySelector('#countingTest').style.color = 'black';
+        document.querySelector('.warning').textContent = ''
+        registBnt.disabled = false;
+    }
+
+    // 현재 입력값의 길이 확인 O
+    // 글자 수 표시 O
+    // 색상 변경 O
+    // 경고 문구 변경 O
+    // 등록 버튼 상태 변경 O
+}
+
+
+document.querySelector('#countingTest').addEventListener('input', updateCounter())
+
+
+document.querySelector('.ResetText').addEventListener('click', function (e) {
+    document.querySelector('#countingTest').value = '';
+    updateCounter();
+})
