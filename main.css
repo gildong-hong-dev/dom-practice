@@ -6,3 +6,39 @@
     background-color: black;
     color: white;
 }
+
+.faq {
+    border-bottom: dashed;
+}
+
+/* .answer {
+    display: none;
+}
+
+.active {
+    display: block;
+}
+
+.question::before {
+    content: '▶ ';
+}
+
+.question.active::before {
+    content: '▼ ';
+} */
+
+.answer {
+    display: none;
+}
+
+.faq.active .answer {
+    display: block;
+}
+
+.question::before {
+    content: '▶ ';
+}
+
+.faq.active .question::before {
+    content: '▼ ';
+}

@@ -183,6 +183,7 @@ function updateCounter() {
 }
 
 
+
 document.querySelector('#countingTest').addEventListener('input', updateCounter())
 
 
@@ -190,3 +191,33 @@ document.querySelector('.ResetText').addEventListener('click', function (e) {
     document.querySelector('#countingTest').value = '';
     updateCounter();
 })
+
+// 8번 과제 아코디언 메뉴
+
+let questions = document.querySelectorAll('.question');
+let answers = document.querySelectorAll('.answer');
+
+
+questions.forEach(function (question) {
+    question.addEventListener('click', function (e) {
+        const faq = e.target.closest('.faq');
+        faq.classList.toggle('active');
+
+        // question.classList.toggle('active');
+        // faq.querySelector('.answer').classList.toggle("active");
+    })
+})
+
+
+// shippingInfo[0].addEventListener('click', function () {
+//     displayInfo(0)
+// })
+// shippingInfo[3].addEventListener('click', function () {
+//     displayInfo(1)
+// })
+
+// shippingInfo[6].addEventListener('click', function () {
+//     displayInfo(2)
+// })
+
+
