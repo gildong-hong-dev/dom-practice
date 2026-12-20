@@ -184,7 +184,7 @@ function updateCounter() {
 
 
 
-document.querySelector('#countingTest').addEventListener('input', updateCounter())
+document.querySelector('#countingTest').addEventListener('input', updateCounter)
 
 
 document.querySelector('.ResetText').addEventListener('click', function (e) {
