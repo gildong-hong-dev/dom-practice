@@ -208,6 +208,17 @@ questions.forEach(function (question) {
     })
 })
 
+const products = [
+    { name: '키보드', price: 30000 },
+    { name: '마우스', price: 20000 },
+    { name: '모니터', price: 150000 }
+];
+let sum = 0;
+products.forEach((element, index) => {
+    console.log(`${index + 1}번 상품 ${products[index].name}`);
+    sum += products[index].price;
+});
+console.log(`총 금액 ${sum}원`);
 
 // shippingInfo[0].addEventListener('click', function () {
 //     displayInfo(0)
