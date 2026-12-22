@@ -208,17 +208,7 @@ questions.forEach(function (question) {
     })
 })
 
-const products = [
-    { name: '키보드', price: 30000 },
-    { name: '마우스', price: 20000 },
-    { name: '모니터', price: 150000 }
-];
-let sum = 0;
-products.forEach((element, index) => {
-    console.log(`${index + 1}번 상품 ${products[index].name}`);
-    sum += products[index].price;
-});
-console.log(`총 금액 ${sum}원`);
+
 
 // shippingInfo[0].addEventListener('click', function () {
 //     displayInfo(0)
@@ -231,4 +221,42 @@ console.log(`총 금액 ${sum}원`);
 //     displayInfo(2)
 // })
 
+/*
+const products = [
+    { name: '키보드', price: 30000 },
+    { name: '마우스', price: 20000 },
+    { name: '모니터', price: 150000 }
+];
+let sum = 0;
+products.forEach((element, index) => {
+    console.log(`${index + 1}번 상품 ${products[index].name}`);
+    sum += products[index].price;
+});
+console.log(`총 금액 ${sum}원`);
+*/
 
+let sum = 0;
+const products = [
+    { name: '키보드', price: 30000, count: 2 },
+    { name: '마우스', price: 20000, count: 3 },
+    { name: '모니터', price: 150000, count: 1 }
+];
+
+/*
+products.sort(function (a, b) {
+    return a.count - b.count;
+});
+*/
+
+
+function calculatePrice(product) {
+    return product.price * product.count;
+}
+
+products.forEach((product, index) => {
+    const price = calculatePrice(product);
+    console.log(`${index + 1}번 ${product.name} - ${price}원`)
+    sum += price;
+
+});
+console.log(`총 구매 금액 ${sum}원`);
