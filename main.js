@@ -260,3 +260,21 @@ products.forEach((product, index) => {
 
 });
 console.log(`총 구매 금액 ${sum}원`);
+
+const Products = [
+    { id: 1, name: '키보드', price: 30000 },
+    { id: 2, name: '마우스', price: 20000 },
+    { id: 3, name: '모니터', price: 150000 }
+];
+
+const disconutedProducts = Products.map(function (Product, index) {
+    let copy = [...Products]
+
+    copy[index] = {
+        ...Product,
+        price: Product.price * 0.9
+    }
+    return copy;
+})
+
+console.log(disconutedProducts);
