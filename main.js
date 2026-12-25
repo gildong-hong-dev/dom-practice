@@ -277,4 +277,50 @@ const disconutedProducts = Products.map(function (Product, index) {
     return copy;
 })
 
-console.log(disconutedProducts);
+//console.log(disconutedProducts);
+
+let totalStudentScore = 0;
+
+const students = [
+    { id: 1, name: '김철수', score: 85 },
+    { id: 2, name: '이영희', score: 60 },
+    { id: 3, name: '박민수', score: 95 },
+    { id: 4, name: '최지원', score: 40 }
+];
+
+students.forEach(student => {
+    totalStudentScore += student.score;
+    console.log(`${student.name} : ${student.score}점`)
+});
+console.log('총점 : ' + totalStudentScore);
+console.log('평균 : ' + totalStudentScore / students.length);
+
+
+let newArr = students.map(function (student) {
+    let copy = {
+        ...student,
+        score: student.score + 5
+    };
+
+    return copy
+})
+
+console.log(newArr);
+
+
+let filterArr = students.filter(function (student) {
+    return student.score >= (totalStudentScore / students.length);
+})
+console.log(filterArr);
+
+let findArr = students.find(function (student) {
+    return student.id === 3
+})
+
+console.log(findArr);
+
+let mixArr = filterArr.map(function (student) {
+    return student.name;
+})
+
+console.log(mixArr);
