@@ -324,3 +324,89 @@ let mixArr = filterArr.map(function (student) {
 })
 
 console.log(mixArr);
+
+
+const posts = [
+    { id: 1, title: '자바스크립트 복습', like: 0 },
+    { id: 2, title: '강남 우동 맛집', like: 3 },
+    { id: 3, title: '리액트 공부 시작', like: 5 }
+];
+
+// let selectedId = null;
+
+function selectPost(id) {
+    // selectedId = selectedId === id ? null : id;
+}
+
+selectPost(2);
+
+let selectedPost = posts.find(function (post) {
+    // return post.id === selectedId;
+})
+
+// console.log(selectedPost.title + '\n' + selectedPost.like);
+
+
+const employees = [
+    { id: 101, name: '김철수', salary: 300 },
+    { id: 205, name: '이영희', salary: 350 },
+    { id: 307, name: '박민수', salary: 400 }
+];
+
+const selectedId = 205;
+
+
+const updatedEmployees = employees.map(function (employee) {
+    if (employee.id === selectedId) {
+        let empCopy = {
+            ...employee,
+            salary: employee.salary + 50
+        };
+        return empCopy
+    }
+    return employee;
+})
+
+
+const items = [
+    { id: 1, name: '키보드', price: 30000, stock: 5 },
+    { id: 2, name: '마우스', price: 20000, stock: 0 },
+    { id: 3, name: '모니터', price: 150000, stock: 3 },
+    { id: 4, name: '스피커', price: 50000, stock: 0 }
+];
+// 그래서 이걸 왜 map으로 순회를 해야하는거지
+const isStock = items.filter(function (item) {
+    return item.stock !== 0;
+}).map(function (stock) {
+    let copy = {
+        ...stock,
+        price: stock.price * 0.9
+    };
+    return copy;
+})
+
+const characters = [
+    { id: 101, name: '전사', level: 10, exp: 50 },
+    { id: 205, name: '마법사', level: 15, exp: 90 },
+    { id: 307, name: '궁수', level: 20, exp: 30 }
+];
+
+const targetId = 307;
+
+const inCharacters = characters.map(function (character) {
+    let copy = {};
+    if (character.id === targetId) {
+        copy = {
+            ...character,
+            exp: character.exp + 20
+        };
+        if (copy.exp >= 100) {
+            copy.level += 1;
+            copy.exp -= 100;
+        }
+        return copy;
+    }
+
+
+    return character;
+})
