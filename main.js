@@ -410,3 +410,50 @@ const inCharacters = characters.map(function (character) {
 
     return character;
 })
+
+const players = [
+    { id: 101, name: '전사', hp: 70, maxHp: 100 },
+    { id: 205, name: '마법사', hp: 40, maxHp: 80 },
+    { id: 307, name: '궁수', hp: 90, maxHp: 120 }
+];
+
+const selectedPlayerId = 101;
+
+const copyPlayers = players.map(function (player) {
+    if (player.id === selectedPlayerId) {
+        let selectedPlayer = {
+            ...player,
+            hp: player.hp + 50
+        };
+        return selectedPlayer;
+
+    }
+    return player;
+}).map(function (player) {
+    if (player.hp > player.maxHp) {
+        let overHpPlayer = {
+            ...player,
+            hp: player.maxHp
+        };
+        return overHpPlayer;
+    }
+    return player;
+})
+
+
+const isHeal = players.map(function (player) {
+    let isHealPlayer = {
+        ...player,
+        hp: player.hp + 20
+    };
+    return isHealPlayer;
+}).map(function(player) {
+        if (player.hp > player.maxHp) {
+        let overHpPlayer = {
+            ...player,
+            hp: player.maxHp
+        };
+        return overHpPlayer;
+    }
+    return player;
+})
