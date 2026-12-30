@@ -737,8 +737,6 @@ if (selectedBook) {
 } else console.log('검색 결과가 없습니다.');
 
 
-
-
 // for (let i = 0; i <= inStoke.length; i++) {
 //     console.log(`${inStoke[i].title}`);
 //     console.log(`할인가 : ${inStoke[i].discountPrice}`);
@@ -748,3 +746,38 @@ if (selectedBook) {
 //     console.log(`${Stoke.title}`);
 //     console.log(`할인가 : ${Stoke.discountPrice}`);
 // });
+
+const members = [
+    { id: 101, name: '김철수', grade: 'Silver', point: 80 },
+    { id: 205, name: '이영희', grade: 'Silver', point: 40 },
+    { id: 307, name: '박민수', grade: 'Gold', point: 150 }
+];
+
+function addPoint(members, targetId) {
+    const copy = members.map(function (member) {
+        if (targetId !== member.id) return member;
+
+        const newPoint = member.point + 30;
+
+        if (newPoint >= 100) {
+            return {
+                ...member,
+                point: newPoint,
+                grade: 'Gold'
+            };
+        }
+        return {
+            ...member,
+            point: newPoint
+        };
+    })
+
+    return copy
+
+}
+
+const updatedMembers = addPoint(members, 205);
+
+
+console.log(members);
+console.log(updatedMembers);
