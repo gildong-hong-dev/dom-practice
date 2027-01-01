@@ -747,7 +747,7 @@ if (selectedBook) {
 //     console.log(`할인가 : ${Stoke.discountPrice}`);
 // });
 
-const members = [
+const member = [
     { id: 101, name: '김철수', grade: 'Silver', point: 80 },
     { id: 205, name: '이영희', grade: 'Silver', point: 40 },
     { id: 307, name: '박민수', grade: 'Gold', point: 150 }
@@ -776,8 +776,144 @@ function addPoint(members, targetId) {
 
 }
 
-const updatedMembers = addPoint(members, 205);
+// const updatedMembers = addPoint(members, 205);
 
 
-console.log(members);
-console.log(updatedMembers);
+const members = [
+    { id: 101, name: '김철수', salary: 3000000, years: 2 },
+    { id: 205, name: '이영희', salary: 4000000, years: 5 },
+    { id: 307, name: '박민수', salary: 3500000, years: 3 },
+    { id: 412, name: '최지원', salary: 5000000, years: 7 },
+    { id: 508, name: '정현우', salary: 2800000, years: 1 }
+];
+
+
+function getSeniorMembers(members) {
+    const seniorMember = members.filter(function (member) {
+        return member.years >= 3;
+    })
+    return seniorMember
+}
+
+
+function increaseSalary(seniorMember) {
+    const increaseSalary = seniorMember.map(function (member) {
+        return {
+            ...member,
+            salary: Math.round(member.salary * 1.1)
+        };
+    })
+    return increaseSalary;
+}
+
+function calculateTotalSalary(seniorMember) {
+    let totalCalc = 0;
+    seniorMember.forEach(member => {
+        totalCalc += member.salary;
+    });
+
+    return totalCalc;
+
+}
+
+function findMember(seniorMember, targetId) {
+    const findTarget = seniorMember.find(function (member) {
+        return member.id === targetId
+    })
+
+    return findTarget;
+}
+
+//근속 연수 3년이상 찾기
+const seniorMember = getSeniorMembers(members);
+
+// 전달받은 직원들 급여 10% 인상
+const selectedMember = increaseSalary(seniorMember);
+
+// 전체 급여 합계 반환
+let totalCalc = calculateTotalSalary(selectedMember);
+
+//Id에 해당하는 직원 검색
+const findTarget = findMember(selectedMember, 307)
+
+// 19분 24초 걸림
+
+
+console.log(`급여 인상 대상 ${seniorMember.length}명`);
+
+selectedMember.forEach(member => {
+    console.log(member.name + ' : ' + member.salary.toLocaleString('ko-KR'));
+});
+console.log('인상 대상 직원 급여 합계 : ' + totalCalc.toLocaleString('ko-KR') + '원');
+console.log('검색 결과');
+console.log(findTarget.name + ' : ' + findTarget.salary.toLocaleString('ko-KR') + '원');
+
+
+
+
+
+const monsters = [
+    {
+        id: 11,
+        name: '슬라임',
+        stats: { hp: 50, defense: 5 },
+        isDead: false
+    },
+    {
+        id: 22,
+        name: '고블린',
+        stats: { hp: 80, defense: 10 },
+        isDead: false
+    },
+    {
+        id: 33,
+        name: '드래곤',
+        stats: { hp: 200, defense: 30 },
+        isDead: false
+    }
+];
+
+function attackMonster(monsters, targetId, damage) {
+    const copy = monsters.map(function (monster) {
+        let trueDamage = damage - monster.stats.defense;
+
+        if (trueDamage <= 0) {
+            return monster;
+        }
+
+        if (monster.id !== targetId) return monster;
+        if (monster.stats.hp <= 0) return monster;
+        if (monster.stats.hp - trueDamage <= 0) {
+            return {
+                ...monster,
+                stats: {
+                    ...monster.stats,
+                    hp: 0
+                },
+                isDead: true
+            };
+        }
+
+        return {
+            ...monster,
+            stats: {
+                ...monster.stats,
+                hp: monster.stats.hp - trueDamage
+            }
+        };
+    })
+    return copy;
+}
+
+const result1 = attackMonster(monsters, 22, 50);
+const result2 = attackMonster(result1, 22, 60);
+
+// console.log(result1);
+// console.log(result2);
+
+console.log(monsters === result1);
+console.log(monsters[0] === result1[0]);
+console.log(monsters[1] === result1[1]);
+console.log(monsters[1].stats === result1[1].stats);
+
+// 11분 21초 걸림
